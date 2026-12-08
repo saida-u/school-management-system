@@ -1,1 +1,0 @@
-SELECT c.name AS class_name,COUNT(DISTINCT s.id) AS students,COUNT(g.id) AS grades,ROUND(AVG(g.grade),2) AS avg_grade FROM classes c LEFT JOIN students s ON s.class_id=c.id LEFT JOIN grades g ON g.student_id=s.id GROUP BY c.id,c.name ORDER BY c.id;
