@@ -1,16 +1,8 @@
 -- =========================================================
 -- School Management System | PostgreSQL
--- Файл: database/02_insert_data.sql
--- Жеке деректері жасырылған бастапқы мәліметтер және үлгілік жазбалар
--- бұрын бос болған кестелер үшін. Барлық 17 кесте толтырылған.
--- 01_create_tables.sql файлынан кейін бір рет орындаңыз.
--- Орындау тәртібі: 01_create_tables.sql → 02_insert_data.sql → 03_constraints.sql.
--- Бұрынғы SQL дампын және басқа нұсқаларды осы файлдармен бірге орындамаңыз.
 -- =========================================================
 
-BEGIN;
-
--- 1. Мұғалімдер (бастапқы базадан алынған 10 жазба, жеке деректер жасырылған)
+-- 1. Мұғалімдер (бастапқы базадан алынған 10 жазба, жеке деректер жасырылған,себебі қауіпсіздік үшін)
 INSERT INTO public.teachers (id, full_name, phone, email, specialization, workload_hours) VALUES
 (1, 'Мұғалім 1', '000-000-0001', 'teacher1@example.invalid', 'Алгебра және анализ бастамалары', 24),
 (2, 'Мұғалім 2', '000-000-0002', 'teacher2@example.invalid', 'Информатика және бағдарламалау', 22),
@@ -305,11 +297,6 @@ FROM public.homework_submissions
 GROUP BY status
 ORDER BY status;
 
--- Тексеру: мәртебелер бойынша төлем сомалары (теңге).
-SELECT status, COUNT(*) AS total, SUM(amount) AS total_amount
-FROM public.payments
-GROUP BY status
-ORDER BY status;
 
 -- Тексерудің күтілетін нәтижелері (сынақ деректері бойынша есептелген):
 -- Сабаққа қатысу: Absent = 35, Late = 51, Present = 314.
