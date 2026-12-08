@@ -1,0 +1,1 @@
+SELECT c.name AS class_name,COUNT(a.id) AS attendance_records,SUM(CASE WHEN a.status='Absent' THEN 1 ELSE 0 END) AS absences FROM classes c LEFT JOIN students s ON s.class_id=c.id LEFT JOIN attendance a ON a.student_id=s.id GROUP BY c.id,c.name ORDER BY c.id;
